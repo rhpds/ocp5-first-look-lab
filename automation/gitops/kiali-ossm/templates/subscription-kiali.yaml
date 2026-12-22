@@ -18,3 +18,7 @@ spec:
       value: "true"
     - name: ACCESSIBLE_NAMESPACES_LABEL
       value: ""
+    # The CR allowlist replaces the operator-namespace default; keep both
+    # the operator namespace and the namespace hosting Kiali/OSSMConsole.
+    - name: KIALI_CR_ALLOWED_NAMESPACES
+      value: {{ printf "%s,%s" .Values.operators.namespace .Values.istio.namespace | quote }}
